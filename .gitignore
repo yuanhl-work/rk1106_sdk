@@ -1,6 +1,7 @@
 /IMAGE/
 /output/
 /build.log
+
 *.o
 *.a
 *.so
@@ -12,7 +13,11 @@
 *.map
 *.patch
 *.orig
+
 out
 build
 obj
+
 .DS_Store
+
+repo/
