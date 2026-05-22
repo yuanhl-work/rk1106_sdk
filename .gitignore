@@ -24,6 +24,11 @@
 !media/rockauto/**/*.so
 !media/rockauto/**/*.so.*
 !sysdrv/drv_ko/**/*.ko
+
+# Track toolchain shared libraries
+!tools/linux/toolchain/**/*.so
+!tools/linux/toolchain/**/*.so.*
+
 *.elf
 *.lds
 *.d
