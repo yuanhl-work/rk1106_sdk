@@ -1,0 +1,464 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright (c) 2022 Rockchip Electronics Co., Ltd.
+ */
+
+/dts-v1/;
+
+#include <dt-bindings/display/media-bus-format.h>
+#include "rv1106g-evb1-v11.dts"
+
+&emmc {
+	status = "disabled";
+};
+
+&spi1{
+	status = "disabled";
+};
+
+&pinctrl {
+	soft_spi {
+		spi_pins: spi-pins {
+			rockchip,pins =
+				/* spi sdo */
+				<4 RK_PA1 RK_FUNC_GPIO &pcfg_pull_none>,
+				/* spi sdi */
+				<4 RK_PA0 RK_FUNC_GPIO &pcfg_pull_none>,
+				/* spi scl */
+				<4 RK_PA7 RK_FUNC_GPIO &pcfg_pull_none>,
+				/* spi cs */
+				<4 RK_PA5 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+	lcd_control {
+		lcd_enable: lcd-enable {
+			rockchip,pins =
+				/*lcd enable */
+				<0 RK_PA0 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+		lcd_reset: lcd-reset {
+			rockchip,pins = 
+				/*lcd reset */
+				<0 RK_PA2 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+};
+
+/ {
+	model = "Rockchip RV1106G EVB1 V11 Board For CVR";
+	compatible = "rockchip,rv1106g-evb1-v11-cvr", "rockchip,rv1106";
+
+	backlight: backlight {
+		status = "okay";
+		compatible = "pwm-backlight";
+		pwms = <&pwm3 0 25000 0>;
+		brightness-levels = <
+			  0   1   2   3   4   5   6   7
+			  8   9  10  11  12  13  14  15
+			 16  17  18  19  20  21  22  23
+			 24  25  26  27  28  29  30  31
+			 32  33  34  35  36  37  38  39
+			 40  41  42  43  44  45  46  47
+			 48  49  50  51  52  53  54  55
+			 56  57  58  59  60  61  62  63
+			 64  65  66  67  68  69  70  71
+			 72  73  74  75  76  77  78  79
+			 80  81  82  83  84  85  86  87
+			 88  89  90  91  92  93  94  95
+			 96  97  98  99 100 101 102 103
+			104 105 106 107 108 109 110 111
+			112 113 114 115 116 117 118 119
+			120 121 122 123 124 125 126 127
+			128 129 130 131 132 133 134 135
+			136 137 138 139 140 141 142 143
+			144 145 146 147 148 149 150 151
+			152 153 154 155 156 157 158 159
+			160 161 162 163 164 165 166 167
+			168 169 170 171 172 173 174 175
+			176 177 178 179 180 181 182 183
+			184 185 186 187 188 189 190 191
+			192 193 194 195 196 197 198 199
+			200 201 202 203 204 205 206 207
+			208 209 210 211 212 213 214 215
+			216 217 218 219 220 221 222 223
+			224 225 226 227 228 229 230 231
+			232 233 234 235 236 237 238 239
+			240 241 242 243 244 245 246 247
+			248 249 250 251 252 253 254 255>;
+		default-brightness-level = <200>;
+	};
+
+	spi_gpio: spi-gpio {
+		compatible = "spi-gpio";
+		#address-cells = <0x1>;
+		#size-cells = <0x0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&spi_pins>;
+		spi-delay-us = <10>;
+		status = "okay";
+
+		sck-gpios = <&gpio4 RK_PA7 GPIO_ACTIVE_HIGH>;
+		miso-gpios = <&gpio4 RK_PA0 GPIO_ACTIVE_HIGH>;
+		mosi-gpios = <&gpio4 RK_PA1 GPIO_ACTIVE_HIGH>;
+		cs-gpios = <&gpio4 RK_PA5 GPIO_ACTIVE_LOW>;
+		num-chipselects = <1>;
+
+		panel: panel {
+			compatible = "simple-panel-spi";
+			reg = <0>;
+			bus-format = <MEDIA_BUS_FMT_RGB565_1X16>;
+			backlight = <&backlight>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&lcd_enable &lcd_reset>;
+			enable-gpios = <&gpio0 RK_PA0 GPIO_ACTIVE_LOW>;
+			enable-delay-ms = <200>;
+			reset-gpios = <&gpio0 RK_PA2 GPIO_ACTIVE_LOW>;
+			reset-delay-ms = <200>;
+			prepare-delay-ms = <20>;
+			unprepare-delay-ms = <20>;
+			disable-delay-ms = <20>;
+			init-delay-ms = <210>;
+			width-mm = <43>;
+			height-mm = <75>;
+			rockchip,cmd-type = "spi";
+			status = "okay";
+
+			// type:0 is cmd, 1 is data
+			panel-init-sequence = [
+				/* type delay num val1 val2 val3 */
+				00   78  01  00
+				00   78  01  11
+				00   00  01  FF
+				01   00  01  77
+				01   00  01  01
+				01   00  01  00
+				01   00  01  00
+				01   00  01  13
+				00   00  01  EF
+				01   00  01  08
+				00   00  01  FF
+				01   00  01  77
+				01   00  01  01
+				01   00  01  00
+				01   00  01  00
+				01   00  01  10
+				00   00  01  C0
+				01   00  01  E9
+				01   00  01  03
+				00   00  01  C1
+				01   00  01  12
+				01   00  01  0C
+				00   00  01  C2
+				01   00  01  27
+				01   00  01  0A
+				00   00  01  C7
+				01   00  01  04
+				00   00  01  CC
+				01   00  01  10
+				00   00  01  B0
+				01   00  01  05
+				01   00  01  13
+				01   00  01  9c
+				01   00  01  16
+				01   00  01  14
+				01   00  01  0a
+				01   00  01  0c
+				01   00  01  09
+				01   00  01  08
+				01   00  01  22
+				01   00  01  02
+				01   00  01  4F
+				01   00  01  0E
+				01   00  01  66
+				01   00  01  2D
+				01   00  01  1C
+				00   00  01  B1
+				01   00  01  05
+				01   00  01  13
+				01   00  01  9c
+				01   00  01  16
+				01   00  01  14
+				01   00  01  0a
+				01   00  01  0c
+				01   00  01  08
+				01   00  01  08
+				01   00  01  26
+				01   00  01  04
+				01   00  01  51
+				01   00  01  10
+				01   00  01  6A
+				01   00  01  33
+				01   00  01  1C
+				00   00  01  FF
+				01   00  01  77
+				01   00  01  01
+				01   00  01  00
+				01   00  01  00
+				01   00  01  11
+				00   00  01  B0
+				01   00  01  4D
+				00   00  01  B1
+				01   00  01  74
+				00   00  01  B2
+				01   00  01  84
+				00   00  01  B3
+				01   00  01  80
+				00   00  01  B5
+				01   00  01  45
+				00   00  01  B7
+				01   00  01  85
+				00   00  01  B8
+				01   00  01  33
+				00   00  01  C1
+				01   00  01  78
+				00   00  01  C2
+				01   00  01  78
+				00   00  01  D0
+				01   00  01  88
+				00   00  01  E0
+				01   00  01  00
+				01   00  01  00
+				01   00  01  02
+				00   00  01  E1
+				01   00  01  06
+				01   00  01  A0
+				01   00  01  08
+				01   00  01  A0
+				01   00  01  05
+				01   00  01  A0
+				01   00  01  07
+				01   00  01  A0
+				01   00  01  00
+				01   00  01  44
+				01   00  01  44
+				00   00  01  E2
+				01   00  01  30
+				01   00  01  30
+				01   00  01  44
+				01   00  01  44
+				01   00  01  6E
+				01   00  01  A0
+				01   00  01  00
+				01   00  01  00
+				01   00  01  6E
+				01   00  01  A0
+				01   00  01  00
+				01   00  01  00
+				00   00  01  E3
+				01   00  01  00
+				01   00  01  00
+				01   00  01  33
+				01   00  01  33
+				00   00  01  E4
+				01   00  01  44
+				01   00  01  44
+				00   00  01  E5
+				01   00  01  0D
+				01   00  01  69
+				01   00  01  0A
+				01   00  01  A0
+				01   00  01  0F
+				01   00  01  6B
+				01   00  01  0A
+				01   00  01  A0
+				01   00  01  09
+				01   00  01  65
+				01   00  01  0A
+				01   00  01  A0
+				01   00  01  0B
+				01   00  01  67
+				01   00  01  0A
+				01   00  01  A0
+				00   00  01  E6
+				01   00  01  00
+				01   00  01  00
+				01   00  01  33
+				01   00  01  33
+				00   00  01  E7
+				01   00  01  44
+				01   00  01  44
+				00   00  01  E8
+				01   00  01  0C
+				01   00  01  68
+				01   00  01  0A
+				01   00  01  A0
+				01   00  01  0E
+				01   00  01  6A
+				01   00  01  0A
+				01   00  01  A0
+				01   00  01  08
+				01   00  01  64
+				01   00  01  0A
+				01   00  01  A0
+				01   00  01  0A
+				01   00  01  66
+				01   00  01  0A
+				01   00  01  A0
+				00   00  01  E9
+				01   00  01  36
+				01   00  01  00
+				00   00  01  EB
+				01   00  01  00
+				01   00  01  01
+				01   00  01  E4
+				01   00  01  E4
+				01   00  01  44
+				01   00  01  88
+				01   00  01  40
+				00   00  01  ED
+				01   00  01  FF
+				01   00  01  45
+				01   00  01  67
+				01   00  01  FA
+				01   00  01  01
+				01   00  01  2B
+				01   00  01  CF
+				01   00  01  FF
+				01   00  01  FF
+				01   00  01  FC
+				01   00  01  B2
+				01   00  01  10
+				01   00  01  AF
+				01   00  01  76
+				01   00  01  54
+				01   00  01  FF
+				00   00  01  EF
+				01   00  01  10
+				01   00  01  0D
+				01   00  01  04
+				01   00  01  08
+				01   00  01  3F
+				01   00  01  1F
+				00   00  01  36
+				01   00  01  00
+				00   78  01  11
+				00   00  01  29
+				00   00  01  35
+				01   00  01  00
+			];
+
+			panel-exit-sequence = [
+			];
+
+			display-timings {
+				native-mode = <&S3003L0_G_timing>;
+
+				S3003L0_G_timing: timing0 {
+					/*
+					 * 540*960*60 = 31104000 for RGB565(16bit)
+					 */
+					clock-frequency = <32000000>;
+					hactive = <640>;
+					vactive = <854>;
+					hback-porch = <29>;
+					hfront-porch = <29>;
+					vback-porch = <10>;
+					vfront-porch = <30>;
+					hsync-len = <2>;
+					vsync-len = <2>;
+					hsync-active = <0>;
+					vsync-active = <0>;
+					de-active = <1>;
+					pixelclk-active = <1>;
+				};
+			};
+
+			port {
+				panel_in_rgb: endpoint {
+					remote-endpoint = <&rgb_out_panel>;
+				};
+			};
+		};
+	};
+
+	reserved-memory {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+		linux,cma {
+			compatible = "shared-dma-pool";
+			inactive;
+			reusable;
+			size = <0x1000000>;
+			linux,cma-default;
+		};
+
+		drm_logo: drm-logo@00000000 {
+			compatible = "rockchip,drm-logo";
+			//reg = <0x0 0x0>;
+			reg = <0x0 0x300000>; //@zzf_modified,0x10000(65k)也不够，2M往上走，其他文档说无需修改，会自动分配
+		};
+	};
+};
+
+&display_subsystem {
+	status = "okay";
+	logo-memory-region = <&drm_logo>;
+};
+
+&pwm3 {
+	status = "okay";
+	pinctrl-names = "active";
+	pinctrl-0 = <&pwm3m1_pins>;
+};
+
+&rgb {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&rgb565_pins>;
+	ports {
+		rgb_out: port@1 {
+			reg = <1>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			rgb_out_panel: endpoint@0 {
+				reg = <0>;
+				remote-endpoint = <&panel_in_rgb>;
+			};
+		};
+	};
+};
+
+&rgb_in_vop {
+	status = "okay";
+};
+
+
+&route_rgb {
+	status = "disabled";
+	logo,offset = <0>;
+	logo,width = <640>;
+	logo,height = <854>;
+	logo,bpp = <16>;
+	video,clock = <32000>;
+	video,hdisplay = <640>;
+	video,vdisplay = <854>;
+	video,crtc_hsync_end = <671>;
+	video,crtc_vsync_end = <886>;
+	video,vrefresh = <51>;
+	video,flags = <10>;
+	video,aspect_ratio = <0>;
+};
+
+/*
+ * The pins of sdmmc1 and lcd are multiplexed
+ */
+&sdio {
+	status = "disabled";
+};
+
+&sdio_pwrseq {
+	status = "disabled";
+};
+
+&vop {
+	status = "okay";
+};
+
+
+&saradc {
+	status = "okay";
+	vref-supply = <&vcc_1v8>;
+};

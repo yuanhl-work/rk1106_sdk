@@ -1,0 +1,15 @@
+commit c8d77e1f1fa2bd61560cd0bd5ce2fcde96d11022
+Author: Yubing Lin <yubing.lin@rock-chips.com>
+Date:   Wed Mar 27 16:13:04 2024 +0800
+
+    fix some bugs
+    
+    cherry-pick from isp32:
+    9e603b8 CMakeLists.txt: fix RKAIQ_HAVE_LS to RKAIQ_HAVE_LSC
+    2309325 fix compile erorr cause by 5ea472c71
+    5ea472c Accm: init updateCalibAttr
+    ba0bba3 CCM: fix no effect in scale adjust
+    a54d721 ainr: correct M4 code
+    
+    Change-Id: Ie0301a259ab3445d3d396349e0cf75cfa37d3e21
+    Signed-off-by: Yubing Lin <yubing.lin@rock-chips.com>

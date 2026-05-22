@@ -1,0 +1,1 @@
+project/cfg/BoardConfig_CVR/BoardConfig-SPI_NAND-NONE-RV1106_DPB_V1-FISH.mk

@@ -1,0 +1,17 @@
+*.o
+*.a
+*.so
+*.so.*
+*.elf
+*.lds
+*.d
+*.dmp
+*.map
+*.patch
+*.orig
+/drv_ko/
+out
+*/out
+/source/objs_kernel/
+/source/busybox/objs_config_normal/
+/tools/board/toolkits/out/

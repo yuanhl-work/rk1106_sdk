@@ -1,0 +1,348 @@
+--------------------------------------------------------------------------------
+rv1106_rv1103_cvr_linux_v1.2.0_20240508.xml
+- BSP
+	添加AOV支持
+- RKAIQ更新到v5.0x5.0
+	aiq 和 j2s4b：在 iq bin 中添加 iq 版本。
+	sharp_v4：添加默认值。
+	AE：修复 HDR 固定比例模式下的 bug。
+	AE：修复启用 Piris 时的 bug。
+	smart_ir：发布版本 2.0.1。
+	smart_ir：发布版本 2.0.0。
+	fastboot：rkisp_thunderboot_resmem_head 添加 dcg_mode。
+	rawstream：修复 mipi 索引 0 的长帧问题。
+	fastboot：修复 malloc 错误。
+	RkAiqxxxHandle：通过匹配的锁修复 aiq 崩溃问题。
+	ccm：修复由 b1e84bd 引起的编译错误。
+	awb：在设置 IQPara 时，禁止更改指针长度。
+	rk_stream：修复 rawstream hdr 功能的 bug。
+
+- Rockit更新到v1.4.86
+v1.4.69
+	[rt_mpi]: VI：在 vi chn 恢复时设置镜像/翻转。
+	[rt_media] venc：当用户未设置时，设置 qp_init。
+	[rt_media] aiisp：在回调之后将错误推送到 seq dst 缓冲区。
+v1.4.70
+	[rt_mpi]: VI: 优化 getframeruntime 失败的日志记录。
+	[rt_media] aiisp: 修复无效操作。
+	[rt_media]: VI：解决由 fork 引起的 ioctl 失败问题
+v1.4.80
+	[rt_mpi] vi：添加共享缓冲区接口
+	[test] vi：添加有关 test_finish_quit 的选项
+	[vi] dev：使用获取原始线程而不是驱动程序
+	[rt_mpi] vi：重新设计设备控制流
+	[rt_mpi] venc：实现 RK_MPI_VENC_SetLambda
+	[rt_mpi] venc：实现 RK_MPI_VENC_SetAntiLine
+	[rt_mpi] venc：实现 RK_MPI_VENC_SetAntiRing
+	[rt_mpi] venc：实现 RK_MPI_VENC_SetH265CuDqp
+	[rt_mpi] venc：实现运动去模糊强度
+	[rt_media] venc：openh264 缓冲区限制为 1024
+	[rt_mpi] venc：添加场景模式 ipc_ptz
+	构建：使用相对工具路径构建项目
+	[tests] ai/ao：支持多通道，最大通道数为 8
+	[rt_media] ai：修复 rt_dump_skv_inout 转储通道
+	[rt_mpi] sys/ivs：sys runtime 支持获取通道的文件描述符，ivs 支持多个
+	构建：修复 compile_linux.sh 错误命令
+	[rt_media] aiisp：版本字符字符串 memset
+	[rt_mpi] venc：运行时停止
+	[rt_task] ao：在未复制源缓冲区的消耗完成时将长度置零
+	[vi] 添加管道以控制流
+	[rt_mpi] 将管道与设备分开
+	[doc] venc：添加比特率限制
+	[rt_mpi] vi：chn ext api 参考 chn
+	[tests] ai：在没有输入文件时添加处理逻辑
+	[rt_task] ao：解决不完整数据播放的问题
+	[rt_task] ai：添加数据读取的缓存判断
+	[rt_media] VI：解决由 fork 引起的 ioctl 失败问题
+	[rt_media] VI：统一日志 API
+	[rt_mpi] VI：完善 barer 16bpp 格式定义
+	[rt_media] VI：在跨进程中删除 vi 通道后修复 wrap 效果
+	[rk_media] VI：减少日志打印断点
+	[tests] VI：添加切换到非 wrap 模式的选项
+	[rt_mpi] VI：无论是否有值，设置镜像/翻转
+	[rt_mpi] VI：修复 wrap 模式未配置最大分辨率
+	[rt_mpi] VI：支持通过 /dev/video0 从传感器获取原始数据
+	[rt_media] calib_v2：添加 avs 保存更新参数和 lut 实现
+	[rt_media] calib_v2：实现离线 lut 和参数更新
+	[rt_mpi] VI：在获取原始像素格式时不查询流信息
+	[rt_mpi] avs：修复 RK_MPI_AVS_GetPipeAttr 接口未找到
+	[rt_media] ai：使用调试级别提醒加载 NN 库的状态
+	[rt_media] ao agc：通过 ENV 'rt_dump_aoagc_inout' 支持转储 ao agc 之后/之后的 PCM
+	[rt_media] VQE：通过 ENV 配置 AO AGC 的时间间隔
+	[rt_media] ai：处理 RKNN 符号并修复 VQE 动态加载符号失败
+	[rt_mpi] avs：rv1103/rv1106 将最大输出宽度扩展到 5120
+v1.4.81
+	[rt_task] sed：解决后续缓存导致帧丢失的问题
+	[test] vi：修复某些测试用例失败
+	[rt_mpi] vi：修复 vi 附加池失败
+	[rt_task] sed：解决后续缓存导致帧丢失的问题
+	[rt_mpi] venc：支持设置行 QP
+	venc：支持多个 ivs 测试
+	ivs：支持最大分辨率
+	[vi] dev：创建 buffPool 而不是驱动程序
+	[rt_mpi] ivs：更新获取结果错误码
+	[rt_mpi] venc：尽早设置帧率
+	[rt_mpi] vi：修改 API 失败返回码
+	[rk_mpi] 添加设备/管道/组错误码
+	[rt_mpi] vi：使用驱动程序获取/设置管道状态
+	[rt_mpi] mb：添加重映射模式共享缓冲区
+	dumpsys mb：支持转储所有 mediabuffer
+	[rt_mpi]：原始格式默认紧凑
+v1.4.82
+	[rt_mpi] vi：当 vi 与管道绑定时进行设备准备
+	vi：删除有关 cif 的拓扑设置
+	[rt_mpi] vi：在打开 isp 之前启用链接
+	[tests]：添加将原始数据发送给 isp 的测试用例
+	[rt_media]：分别解析 cif 和 isp 的拓扑
+	[rt_media]：添加 rv1103b 芯片 isp 类型定义
+	[rt_mpi]：aio：sed：为 AI_SED_CONFIG_S 和 BCD 结构添加和更新描述
+	[rt_media/test]：通过 NN 添加对婴儿哭声检测的支持
+	skv：将字符串名称增加为 256，并使用 '@' 作为标记
+	[rt_mpi] vi：在发送用户帧时使用构建的 vframe
+v1.4.83
+	[vi]：适应 hdr 函数
+	[rt_mpi] vi：重构管道控制流程
+	[rt_mpi] include：保留 14 位原始宏
+	rt_media：添加解析 AI-NR 特性的支持
+	rt_media：添加解析 WIND NR 特性的支持
+	[rt_mpi] aenc adec：添加深度
+	[rt_task] sum：移除 sed 的错误缓冲区计数
+	[rt_task] sum：解决由于输入长度变化导致 trackmode 中的 realloc 崩溃的问题
+	[rt_mpi] venc：在超时为 0 时非阻塞获取流
+	[rt_task]：修复实时更改时 select 始终找到事件的错误
+	[rt_mpi]：使用十六进制打印 ioctl 命令
+	[rt_mpi] vi：修复使用错误的 pipeId 启动管道
+	[rt_media] vi：修复无法获取 unite mode
+	[test]：VI：添加支持多个管道将原始数据发送给 isp
+	撤销 "[rt_mpi] venc：不设置默认 packet count"
+v1.4.84
+	[rt_mpi]：支持 vi 的轮询操作
+	[doc]：更新 vi 文档至 v1.8.2
+	[rt_mpi]：添加 rkdebug 打印格式
+	[rt_mpi] sys：修复打开空路径文件描述符的错误
+	[test] vi_demo：修复访问无效内存
+	[rt_mpi] vi：管道添加 hdr 配置
+	[doc] vi：更新至 v1.8.1
+	[rt_media]：修改解析拓扑的日志级别
+	[rt_mpi] vpss：aiisp 使用静态库
+	[rt_media] aenc adec：eos 帧添加配置
+	[rt_mpi]：VI：支持在 aov 中启用捕获帧
+	[rk_mpi]：VI：添加支持启用闪光灯功能
+	[docs]：更新 vi 文档至 v1.8.0
+	[rt_media] fix：在 rv1106 上获取错误的 isp_type
+	[rt_mpi] avs：rv1106：ovl：支持背景颜色
+	[third-party]：pcm：添加对 AOV 暂停的 TSTAMP_TYPE_BOOTTIME 支持
+v1.4.85
+	[rt_mpi] sys：在调用 RK_MPI_SYS_Exit 时清除 fd 缓冲区
+	[test]：支持使用 select fd 测试获取 vi 帧
+	[rt_media] ao：修复非法指针的唤醒问题
+v1.4.86
+	[rt_mpi]：VI：在禁用设备时清除绑定的管道信息
+	[rt_media]：VI：修复多个传感器链接到同一个 DPHY 的问题
+	[rt_mpi]：VI：在关闭时判断设备参数的有效性
+	[rt_mpi] vi：修复 cif 传感器无法启用的问题
+--------------------------------------------------------------------------------
+rv1106_rv1103_cvr_linux_v1.1.0_20240104.xml
+
+- BSP
+	添加双路支持
+
+- RKAIQ更新到v5.0x4.1
+	fastboot：支持重新启动而不跳过第一个 isp 参数。
+	SensorHw：暂停 API 将效果 exp id 设置为 n+1。
+	again2：修复 C 语言编译错误。
+	rkrawstream：补充提交 48c9407be。
+	acolor：修复一些错误。
+	CamIsp32：修复 tb 模式下未启用 af 统计信息的问题。
+	AE：如果 ApiFps > InitFps，则设置 InitFps。
+	acolor：用于多个相机的颜色一致性的第三个补丁。
+	rkrawstream：修复 rawstream 反初始化错误。
+	ainr：将 min_luma 范围从 128 更改为 256。
+	发布版本 v5.0x4.1。
+	iqfiles：isp32：ainr：将 sc4336_CMK-OT01_40IRC-F16.json 重命名为 sc4336_CMK-OT01_40IRC_F16.json。
+	awb：用于次摄像头与主摄像头共享相同 iq 参数的第二个补丁。
+	[仅供测试] awb：次摄像头与主摄像头共享相同 iq 参数。
+	algo/againV2：支持将 localgain 写入 ddr。
+	AE：修复 aec 统计运行标志。
+	AE 和 CamHwIsp20：一些关于 AOV 的修改。
+	amerge：修复 ms_thd0 和 ms_thd1 的溢出错误。
+	TB：修复 tb_info 未初始化导致的错误。
+
+- Rockit更新到V1.4.68
+v1.4.56
+	[rt_media]：优化 vi 节点信息结构。
+	[rt_mpi] mb：修复删除 mb 失败的问题。
+	[rt_mpi] vi：修正获取镜像翻转 API 的错误。
+	[rt_media] vdec：移除缓冲区释放。
+v1.4.57
+	[rt_mpi] soc：将 rv1106 vi 设备增加到 3 个。
+	[rt_media]：为 isp 自路径捕获添加对 rgb565 格式的支持。
+	[rt_task] ao：解决 AO 缓冲区异常释放的问题。
+	[rt_task] sum：解决 AO 缓存成功时返回值不正确的问题。
+	[rt_task] sum：直接模式下删除重复的缓冲区应用操作。
+	[rt_task] ao：处理最后一帧时移除格式检查。
+	[rt_media/rt_task] audio：为 AI/AO VQE 添加支持处理完整参数。
+	[rt_media] VQE：将 AO AGC 重新附加到 rkaudio_common 库。
+	[rt_task] sum：修正 AO 最后一帧缓存处理逻辑。
+	[rt_task] vqe：修复丢失连续报告的唤醒事件。
+v1.4.60
+	[rt_mpi] vpss：实现通道深度。
+	[rt_mpi] vpss：修复错误的调用过程限制。
+	[rt_mpi] VI：在更改分辨率时提示错误。
+	[test]：修复 vi 测试查询 vi 设备状态和更新 vi 文档。
+	[rt_mpi] VI：添加支持缓冲区深度。
+	[rt_mpi] ivs：MD 支持检测区域。
+	[rt_mpi] ivs：输出矩形处理为正方形。
+	[rt_mpi] ivs：兼容硬件降采样。
+	[rt_media] vdec：修复 openh264 缓冲区使用。
+	[rt_media] vdec：修复 avc 缓冲区使用。
+	[rt_media] vdec：注册 avc 日志。
+	[rt_mpi] venc：避免设置相同的参数。
+	[prebuilt] linux_arm32：更新 libavcdec.a。
+	[rt_mpi] ai：在测试示例中添加额外的算法参数。
+v1.4.61
+	[rt_media] skv：修复 AI-AF-AO 模式下 AF 无法工作的问题。
+	[rt_mpi] vpss：修复由于组节点未删除而导致的内存泄漏。
+	[rt_media] rga：修复 alpha 混合使用。
+v1.4.62
+	[rt_media] aiisp：适应 aiisp 添加推送目标列表。
+	[rt_base] linux：pthread_cond_wait 使用 CLOCK_MONOTONIC。
+	[rt_media] aiisp：rv1106：添加内部调试信息。
+	[rt_mpi] vpss：aiisp：修复：当 aiisp 禁用时不应启动。
+	[rt_media] aiisp：chore：将 vattr 重新排入 attr 池中。
+	[rt_media] aiisp：修复 ainr 禁用时缓冲区释放和发送顺序错误。
+	[rt_media] aiisp：更新到 git-aec242d。
+	[rt_mpi] venc：实现 qbias 设置。
+	[rt_mpi] venc：添加设置 rc 参数2。
+	[rt_media] vqe：在解析不存在的参数的 JSON 时添加返回判断。
+	[rt_mpi] vpss：rv1106：chore：修复编译错误。
+	[task_node] flowgraph：修复任务节点等待输出缓冲区时的刷新锁错误。
+	[build]：启用 ai isp。
+	[rt_mpi] aiisp：intf：aiisp func manager rk_ainr_param 范围。
+	[rt_mpi] vpss：rv1106：实现 aiisp。
+	[rt_media] aiisp：初始化版本。
+	[rt_media] venc：在销毁时修复 used_buf_mutex 为 NULL。
+	[rt_mpi] venc：当 gop 更改时修复 smartP 设置失败。
+	[rt_mpi] venc：当 rc 参数为空时修复 JPEG fixqp 未设置。
+	[rt_mpi] venc：ko 发送帧检查。
+	[rt_media] vdec：删除 avc 注册打印。
+	[rt_mpi] ivs：检查正方形最大值。
+	[test] vdec：修复双重释放。
+	[rt_mpi] venc：测试 JPEG 分割输出。
+	[rt_media] venc：添加 packet eos 标志。
+	[rt_mpi] venc：修复 JPEG qtable 的错误配置。
+	[rt_mpi] venc：支持动态配置 JPEG 参数。
+	[rt_mpi] venc：实现 RK_MPI_VENC_GetJpegParam。
+	[rt_media] av_filter rga：设置 globalahpa = 0xff。
+	[rt_media] skv：通过 ENV "rt_dump_skv_inout" 直接转储 skv 输入/输出 pcm。
+	[rt_media] skv：启用更多音频 skv 初始化信息。
+	[rt_media] skv：忽略和丢弃 "model_aec_en" 项目。
+	[rt_media] skv：在 'rt_motor_nr_en' ENV 中添加配置电机降噪。
+v1.4.63
+	[rt_media] aiisp：修复 dst 帧释放顺序。
+	[rt_task] sum：解决函数编译错误。
+	[rt_media] rga：im2d：设置 in_fence_fd 为 -1。
+	[rt_media] audio：添加 sed 转储数据。
+	[rt_mpi] ai：增加唤醒使能的默认值。
+	[rt_media] ao：在处理最后一帧时添加音量逻辑。
+	[rt_media] aio：增加对声卡打开失败的返回值判断。
+	[rt_media] aiisp：初始化 pool 并推回线程。
+v1.4.64
+	[rt_mpi] ao：优化缓存逻辑。
+	[rt_media] skv：修正 pts 设置方法。
+	[rt_mpi] ai：使用 tinyalsa 的 pts 并进行修正。
+	[rt_mpi] aio：为 C 版本添加 s32SampleRate 参数。
+v1.4.65
+	[rt_media] venc：修复更改编解码器时的配置文件问题。
+	[rt_mpi] mb：更改为 logd。
+	[rt_mpi] vpss：禁用 grp 持久化。
+	[rt_mpi] aiisp：不返回 false，将帧计数器重置为 1。
+	[compile]: 使用 openh264 进行 h264 解码。
+	[rt_mpi] vdec：增加帧缓冲深度。
+	[rt_mpi] venc：支持 dumpsys venc 解析参数。
+	[rt_mpi] venc：实现设置/获取过滤器。
+	[rt_mpi] venc：恢复 venc dump。
+	[rt_mpi] ivs：支持 MD flycatkin。
+	[rt_mpi] ivs：支持 od 属性设置。
+	[rt_mpi] venc：修复停止后无法设置裁剪。
+	[rt_media] vdec：支持 jpeg 软解码。
+	[rt_media] vdec：libavc 重置 flush。
+	[rt_media] vdec：openh264 重置 flush。
+v1.4.66
+	[docs] vpss：更新至 v1.1.3。
+	[docs] vpss：更新至 v1.1.2。
+	[rt_media] aiisp：修复 mb 数据和大小不匹配。
+v1.4.67
+	[rt_media] aiisp：修复 ainr 启用时的块处理问题。
+	[doc] venc：更新 venc 过程。
+	[rt_media] ai：修复不正确的访问指针。
+	[rt_media] ao agc：修复不正确的缓存大小。
+	[rt_task] vqe：解决了 ao vqe 的采样率错误过载问题。
+	[rt_media] vqe：修正了 ao vqe 缓存错误输出。
+	[rt_media] sed：添加 agc 和 fir 配置。
+	[rt_mpi] ai：允许设置周期大小和周期计数。
+	[rt_media] ao：改进最后一帧的结束逻辑。
+	[rt_mpi] ao：简化缓存逻辑。
+	[rt_mpi] ao：避免周期大小为奇数的情况。
+	[rt_mpi] sys：添加执行 dumpsys 命令的 API。
+v1.4.68
+	[doc] aio：添加 sed agc 和 fir 接口。
+	[rt_media] VI：在设置格式失败时添加枚举格式。
+	[rt_media] v4l2：在获取设备状态 API 中添加获取传感器原始分辨率。
+	[rt_mpi] VI：优化 isp 类型判断。
+	[rt_media] sed：添加 aed 平滑参数和 sed 确认概率。
+	[doc] rgn：添加 vpss 支持 ex_osd 介绍。
+	[test] rgn：添加 overlay_ex 选项。
+	[rt_media] agc：修复通用库不正确的访问指针。
+	[test] VI：当连续失败获取帧超过50次时退出测试。
+	[rt_mpi] VI：将 dump vi 属性函数移到判断中。
+	[rt_mpi] VI：当 vi 帧率设置为-1时移除错误日志。
+	[rt_media] VI：完善原始像素格式定义。
+	[rt_media] ao vqe：解决销毁过程中的内存泄漏问题。
+	[rt_mpi] log：添加 aiisp。
+	[rt_media] aenc：动态更改静音编码数据长度。
+	[test] mmz：使用 %llx 输出 mmz 物理地址。
+	[rt_media] aiisp：更新以支持多个实体。
+
+- DOCS
+1. 新增如下文档：
+	Rockchip_Developer_Guide_Linux_Rkadk_EN.pdf
+	Rockchip_Developer_Guide_Linux_Rkadk_CN.pdf
+	Rockchip_Developer_Guide_Linux_RV1106_ACodec_EN.pdf
+	Rockchip_Developer_Guide_Linux_RV1106_ACodec_CN.pdf
+	Rockchip_Developer_Guide_RockAA_Utils.pdf
+	Rockchip_Developer_Guide_Linux_Rockit_Runtime_EN.pdf
+	Rockchip_Trouble_Shooting_Linux_VENC_EN.pdf
+	Rockchip_Trouble_Shooting_Linux_VENC_CN.pdf
+	Rockchip_Guide_AVS_Calib_Model_CN.pdf
+	Rockchip_RV1106_RV1103_Developer_Guide_Linux_System_Optimization_CN.pdf
+	Rockchip_Developer_Guide_Linux_Sysutil_EN.pdf
+	Rockchip_Developer_Guide_USB_EN.pdf
+	Rockchip_Developer_Guide_USB_CN.pdf
+	Rockchip_Developer_Guide_I2C_EN.pdf
+	Rockchip_Developer_Guide_Linux_SARADC_EN.pdf
+	Rockchip_Developer_Guide_I2C_CN.pdf
+	Rockchip_Developer_Guide_Linux_SARADC_CN.pdf
+	Rockchip_Developer_Guide_RGB_MCU_CN.pdf
+	Rockchip_Developer_Guide_SDMMC_SDIO_eMMC_CN.pdf
+2. 更新如下文档：
+	Rockchip_Developer_Guide_Linux_RV1106_ACodec.pdf
+	Rockchip_Developer_Guide_Microphone_Array_Tuning.pdf
+	Rockchip_Developer_Guide_Sound_Event_Detection.pdf
+	Rockchip_Developer_Guide_Linux_Rockit_Runtime_CN.pdf
+	Rockchip_RV1103_User_Manual_GPIO.pdf
+	Rockchip_RV1106_User_Manual_GPIO.pdf
+	Rockchip_RV1106_RV1103_Developer_Guide_Linux_IPC_Sample_CN.pdf
+	Rockchip_Developer_Guide_Linux_Flash_Open_Source_Solution_EN.pdf
+	Rockchip_Developer_Guide_Linux_Flash_Open_Source_Solution_CN.pdf
+	Rockchip_Developer_Guide_Linux_Sysutil_CN.pdf
+	Rockchip_Developer_Guide_RGB_MCU_CN.pdf
+	Rockchip_Developer_Guide_MPI.pdf
+	Rockchip_Developer_Guide_Linux_Flash_Open_Source_Solution_EN.pdf
+	Rockchip_Developer_Guide_Linux_Flash_Open_Source_Solution_CN.pdf
+	Rockchip_User_Guide_SDK_Application_And_Synchronization_CN.pdf
+	Rockchip_Quick_Start_Linux_CVR_SDK_EN.pdf
+	Rockchip_Quick_Start_Linux_CVR_SDK_CN.pdf
+
+--------------------------------------------------------------------------------
+rv1106_rv1103_cvr_linux_v1.0.0_20230619.xml
