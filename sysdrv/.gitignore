@@ -10,6 +10,7 @@
 *.dmp
 *.map
 *.patch
+!tools/**/*.patch
 *.orig
 out
 */out

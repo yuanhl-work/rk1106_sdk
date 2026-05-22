@@ -37,6 +37,9 @@
 # Track linker export map files used as build input
 !project/app/component/rkadk/rkadk/src/export.map
 *.patch
+!project/**/*.patch
+!media/**/*.patch
+!sysdrv/tools/**/*.patch
 *.orig
 
 out
