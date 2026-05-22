@@ -29,6 +29,8 @@
 *.d
 *.dmp
 *.map
+# Track linker export map files used as build input
+!project/app/component/rkadk/rkadk/src/export.map
 *.patch
 *.orig
 
