@@ -22,6 +22,9 @@
 !tools/linux/toolchain/**/*.so
 !tools/linux/toolchain/**/*.so.*
 
+# Track cvr sound library
+!project/app/cvr/cvr/tools/sound/*.so.*
+
 *.elf
 *.lds
 *.d
