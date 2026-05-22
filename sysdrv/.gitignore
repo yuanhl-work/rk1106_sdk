@@ -4,12 +4,13 @@
 *.so.*
 *.elf
 *.lds
+!source/uboot/**/*.lds
+!source/kernel/**/*.lds
 *.d
 *.dmp
 *.map
 *.patch
 *.orig
-/drv_ko/
 out
 */out
 /source/objs_kernel/
