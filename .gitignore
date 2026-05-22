@@ -11,6 +11,8 @@
 !project/app/component/**/*.a
 !project/app/component/**/*.so
 !project/app/component/**/*.so.*
+!project/app/*/precompile/**/*.so
+!project/app/*/precompile/**/*.so.*
 !media/**/*.a
 !media/**/*.so
 !media/**/*.so.*
