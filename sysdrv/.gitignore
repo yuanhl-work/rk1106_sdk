@@ -7,8 +7,10 @@
 !source/uboot/**/*.lds
 !source/kernel/**/*.lds
 *.d
+!source/kernel/**/test.d/
 *.dmp
 *.map
+!source/kernel/tools/lib/**/*.map
 *.patch
 !tools/**/*.patch
 *.orig

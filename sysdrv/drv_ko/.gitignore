@@ -1,5 +1,6 @@
 *.cmd
 *.ko
+!release_*/*/*.ko
 *.mod
 *.mod.c
 *.mod.o
@@ -7,7 +8,6 @@
 *Module.symvers
 *modules.order
 *ssv_mod_conf.h
-wifi
 kmpp/kmpp
 motor
 out
