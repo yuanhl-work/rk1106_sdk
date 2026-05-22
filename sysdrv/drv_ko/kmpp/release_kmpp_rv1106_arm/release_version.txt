@@ -1,0 +1,8 @@
+commit 31f4a640b975f3d2c099da8c8f763d9f67cf952b
+Author: Yandong Lin <yandong.lin@rock-chips.com>
+Date:   Fri Apr 12 15:54:51 2024 +0800
+
+    [vcodec_flow]: fix mpp_frame leak when combo cfg failed
+    
+    Signed-off-by: Yandong Lin <yandong.lin@rock-chips.com>
+    Change-Id: Ie7bb447b4ddaa93cc41f503a33ee69922765b0b4

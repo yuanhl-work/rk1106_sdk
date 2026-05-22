@@ -1,0 +1,8 @@
+commit 69ee5cb7e94e7cffdd772958224b16f81ae81e3a
+Author: aaron.sun <aaron.sun@rock-chips.com>
+Date:   Thu Apr 18 20:51:50 2024 +0800
+
+    isp: fix bug vi frame rate is only 1/2
+    
+    Signed-off-by: aaron.sun <aaron.sun@rock-chips.com>
+    Change-Id: I54b5a35757632f1d6cd7a826e784b429b2541b2a

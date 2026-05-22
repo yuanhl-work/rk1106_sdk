@@ -1,0 +1,8 @@
+commit 22499199026f7f1c168407c3270151fde30f40bb
+Author: Colum Jin <colum.jin@rock-chips.com>
+Date:   Mon Jan 22 18:08:21 2024 +0800
+
+    [aiisp] fix err delete in watcher
+    
+    Change-Id: Ie6f370c054879b5c40607ad34d85868c01e59bad
+    Signed-off-by: Colum Jin <colum.jin@rock-chips.com>

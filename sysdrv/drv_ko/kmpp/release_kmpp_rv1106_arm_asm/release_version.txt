@@ -1,0 +1,8 @@
+commit 918f57748b16038926d81d1f4cb7f6dc8df8a9a5
+Author: hdl <hdl@rock-chips.com>
+Date:   Tue Jan 31 17:18:04 2023 +0800
+
+    [venc540c]: Adding scene_mode of IPC_PTZ.
+    
+    Signed-off-by: hdl <hdl@rock-chips.com>
+    Change-Id: I78be5f57959352fa0a04e4b77a13ca926ad633ef
