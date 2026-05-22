@@ -11,18 +11,9 @@
 !project/app/component/**/*.a
 !project/app/component/**/*.so
 !project/app/component/**/*.so.*
-!media/common_algorithm/**/*.a
-!media/common_algorithm/**/*.so
-!media/common_algorithm/**/*.so.*
-!media/iva/**/*.a
-!media/iva/**/*.so
-!media/iva/**/*.so.*
-!media/ive/**/*.a
-!media/ive/**/*.so
-!media/ive/**/*.so.*
-!media/rockauto/**/*.a
-!media/rockauto/**/*.so
-!media/rockauto/**/*.so.*
+!media/**/*.a
+!media/**/*.so
+!media/**/*.so.*
 !sysdrv/drv_ko/**/*.ko
 
 # Track toolchain shared libraries
